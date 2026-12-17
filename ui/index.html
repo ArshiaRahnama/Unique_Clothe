@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clothing Shop</title>
+<link rel="stylesheet" href="/ui/style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-logo" viewBox="0 0 24 24"><path class="acc" d="M5 8h14l-1 12H6z"/><path d="M5 8h14l-1 12H6zM9 8V6.5a3 3 0 016 0V8"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path class="acc" d="M7 8h13l-1.6 7H8.6z"/><path d="M3 4h2.2l2.4 11h10.8M7 8h13l-1.6 7"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle class="acc" cx="10.5" cy="10.5" r="6"/><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect class="acc" x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path class="acc" d="M6.5 8h11l-.8 11.2a1 1 0 01-1 .8H8.3a1 1 0 01-1-.8z"/><path d="M4 7h16M9.5 7V4.5h5V7M6.5 8l.8 11.2a1 1 0 001 .8h7.4a1 1 0 001-.8L17.5 8M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-rot-l" viewBox="0 0 24 24"><path d="M4 12a8 8 0 108-8H8"/><path d="M11 1.5L8 4l3 2.5"/></symbol>
+    <symbol id="i-rot-r" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-8-8h4"/><path d="M13 1.5L16 4l-3 2.5"/></symbol>
+    <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></symbol>
+    <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 10.5h5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle class="acc" cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-hanger" viewBox="0 0 24 24"><path class="acc" d="M3 18.5L12 12l9 6.5z"/><path d="M12 12V10a2 2 0 10-2-2M3 18.5L12 12l9 6.5a.8.8 0 01-.5 1.5h-17a.8.8 0 01-.5-1.5z"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect class="acc" x="3" y="6" width="18" height="12" rx="2.5"/><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10.5h18M7 15h3"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.2v.1"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.1"/></symbol>
+    <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M20.4 3.5L16 2a4 4 0 01-8 0L3.6 3.5a2 2 0 00-1.3 2.2l.6 3.5a1 1 0 001 .8H6v10a2 2 0 002 2h8a2 2 0 002-2V10h2.1a1 1 0 001-.8l.6-3.5a2 2 0 00-1.3-2.2z"/></symbol>
+  </defs>
+</svg>
+
+<div id="app" class="hidden">
+  <div id="stage" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <aside class="shop glass" id="shop" data-i18n-aria="title">
+    <header class="shop-head">
+      <div class="brand">
+        <span class="brand-mark"><svg class="ico"><use href="#i-logo"/></svg></span>
+        <div class="brand-text">
+          <span class="kicker">UNIQUE</span>
+          <h1 id="title" data-i18n="title">Clothing Shop</h1>
+          <p id="subtitle" data-i18n="pick_category">Pick a category</p>
+        </div>
+      </div>
+      <div class="head-actions">
+        <div class="pop-wrap">
+          <button class="icon-btn" id="btnLayout" data-i18n-aria="layout" aria-haspopup="true" aria-expanded="false"><svg class="ico"><use href="#i-grid"/></svg></button>
+          <div class="popover glass hidden" id="layoutPop" role="group" data-i18n-aria="columns">
+            <span class="pop-title" data-i18n="columns">Columns</span>
+            <div class="seg" id="colsSeg">
+              <button data-cols="2">2</button>
+              <button data-cols="3" class="on">3</button>
+              <button data-cols="4">4</button>
+            </div>
+          </div>
+        </div>
+        <button class="icon-btn danger" id="btnClose" data-i18n-aria="close"><svg class="ico"><use href="#i-close"/></svg></button>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs" role="tablist" data-i18n-aria="categories"></nav>
+
+    <div class="tools">
+      <label class="search">
+        <svg class="ico"><use href="#i-search"/></svg>
+        <input id="search" type="search" autocomplete="off" data-i18n-placeholder="search" data-i18n-aria="search_label">
+      </label>
+      <div class="seg sort" id="sortSeg" role="group" data-i18n-aria="sort_label">
+        <button data-sort="id" class="on" data-i18n="sort_id">Number</button>
+        <button data-sort="asc" data-i18n="sort_asc">Cheap</button>
+        <button data-sort="desc" data-i18n="sort_desc">Pricey</button>
+      </div>
+    </div>
+
+    <div class="grid-wrap">
+      <div class="grid cols-3" id="grid" role="group" data-i18n-aria="items"></div>
+      <div class="empty" id="empty">
+        <svg class="ico big"><use href="#i-shirt"/></svg>
+        <p id="emptyText" data-i18n="pick_category_hint">Choose a category from the bar above</p>
+      </div>
+    </div>
+
+    <footer class="shop-foot">
+      <div class="pick">
+        <span class="pick-name" id="pickName" data-i18n="no_item">Nothing selected</span>
+        <span class="pick-price" id="pickPrice">—</span>
+      </div>
+      <button class="btn primary" id="btnAdd" disabled>
+        <svg class="ico"><use href="#i-cart"/></svg><span id="btnAddText" data-i18n="add_to_cart">Add to cart</span>
+      </button>
+    </footer>
+  </aside>
+
+  <section class="variants glass hidden" id="variants" data-i18n-aria="colors">
+    <header class="side-head">
+      <h2 data-i18n="colors_title">Pick a color</h2>
+      <span class="chip" id="variantCount">0</span>
+    </header>
+    <div class="vgrid" id="vgrid" role="listbox" data-i18n-aria="colors"></div>
+  </section>
+
+  <button class="cart-pill glass" id="btnCart" data-i18n-aria="cart_open">
+    <svg class="ico"><use href="#i-cart"/></svg>
+    <span class="mini-total" id="miniTotal">$0</span>
+    <span class="badge" id="cartBadge">0</span>
+  </button>
+
+  <div class="scrim hidden" id="scrim"></div>
+  <section class="drawer glass hidden" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <header class="side-head">
+      <h2 id="drawerTitle" data-i18n="cart">Cart</h2>
+      <div class="head-actions">
+        <button class="icon-btn" id="btnClear" data-i18n-aria="cart_clear" disabled><svg class="ico"><use href="#i-trash"/></svg></button>
+        <button class="icon-btn" id="btnDrawerClose" data-i18n-aria="cart_close"><svg class="ico"><use href="#i-close"/></svg></button>
+      </div>
+    </header>
+    <div class="cart-list" id="cartList"></div>
+    <footer class="drawer-foot">
+      <div class="total-row"><span data-i18n="total">Total</span><strong id="cartTotal">$0</strong></div>
+      <div class="foot-btns">
+        <button class="btn ghost" id="btnTry" disabled><svg class="ico"><use href="#i-hanger"/></svg><span data-i18n="tryout">Try on</span></button>
+        <button class="btn primary" id="btnPay" disabled><svg class="ico"><use href="#i-card"/></svg><span id="btnPayText" data-i18n="pay">Pay</span></button>
+      </div>
+    </footer>
+  </section>
+
+  <div class="dock-wrap">
+    <div class="cam glass" role="group" data-i18n-aria="camera">
+      <button class="icon-btn hold" data-rot="-1" data-i18n-aria="rot_right"><svg class="ico"><use href="#i-rot-r"/></svg></button>
+      <button class="icon-btn hold" data-rot="1" data-i18n-aria="rot_left"><svg class="ico"><use href="#i-rot-l"/></svg></button>
+      <span class="sep"></span>
+      <button class="icon-btn" id="btnZoomIn" data-i18n-aria="zoom_in"><svg class="ico"><use href="#i-zoom-in"/></svg></button>
+      <button class="icon-btn" id="btnZoomOut" data-i18n-aria="zoom_out"><svg class="ico"><use href="#i-zoom-out"/></svg></button>
+      <button class="icon-btn" id="btnCam" data-i18n-aria="cam_reset"><svg class="ico"><use href="#i-target"/></svg></button>
+    </div>
+    <div class="dock glass" id="dock" role="group" data-i18n-aria="dock"></div>
+  </div>
+
+  <div class="toasts" id="toasts" role="status"></div>
+</div>
+
+<script src="/ui/app.js"></script>
+</body>
+</html>
